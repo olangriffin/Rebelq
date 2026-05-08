@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz</title>
+    <link rel="stylesheet" href="/styles/styles.css">
+</head>
+<body>
+    <main class="page-shell">
+    <h1>{{ question.topic }}</h1>
+
+    <p>{{ question.question }}</p>
+
+    <form method="post" action="/quiz">
+        {% for option in question.options %}
+            <div class="option-row">
+                <input type="radio" name="answer" value="{{ option }}" required>
+                <label>{{ option }}</label>
+            </div>
+        {% endfor %}
+
+        <button type="submit">Submit answer</button>
+    </form>
+
+    {% if result is not none %}
+        {% if result %}
+            <h2>Correct</h2>
+        {% else %}
+            <h2>Incorrect</h2>
+        {% endif %}
+
+        <p><strong>Explanation</strong></p>
+        <p>{{ question.explanation }}</p>
+    {% endif %}
+
+    <p class="nav-links"><a href="/">Back home</a></p>
+    </main>
+</body>
+</html>

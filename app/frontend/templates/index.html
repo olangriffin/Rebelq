@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REBELQ</title>
+    <link rel="stylesheet" href="/styles/styles.css">
+</head>
+<body class="landing-page">
+    <header class="site-header">
+        <a class="brand" href="/">REBELQ</a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+            <a href="#features">Features</a>
+            <a href="#workflow">Workflow</a>
+            {% if user %}
+                {% if user.is_admin %}
+                    <a href="/admin/questions/new">Create question</a>
+                {% endif %}
+                <a href="/account">Account</a>
+                <a href="/logout">Log out</a>
+            {% else %}
+                <a href="/login">Log in</a>
+                <a href="/signup">Sign up</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <div class="hero-copy">
+                <p class="eyebrow">Clinical revision, built for focused practice</p>
+                <h1>REBELQ</h1>
+                <p class="hero-lede">
+                    Build, manage, and deliver structured medical quiz questions with
+                    explanations that help learners understand the reasoning behind every answer.
+                </p>
+
+                <div class="hero-actions">
+                    {% if user and user.is_admin %}
+                        <a class="button-link" href="/admin/questions/new">Create question</a>
+                        <a class="button-link button-link-secondary" href="/admin">View dashboard</a>
+                    {% elif user %}
+                        <a class="button-link" href="/account">Go to account</a>
+                        <a class="button-link button-link-secondary" href="/logout">Log out</a>
+                    {% else %}
+                        <a class="button-link" href="/signup">Get started</a>
+                        <a class="button-link button-link-secondary" href="/login">Log in</a>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="hero-visual" aria-label="Question bank preview">
+                <div class="preview-window">
+                    <div class="preview-header">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <div class="preview-content">
+                        <p class="preview-kicker">Question Review</p>
+                        <h2>ECG interpretation</h2>
+                        <p>
+                            A 67-year-old presents with central chest pain and ST elevation
+                            in leads II, III, and aVF.
+                        </p>
+
+                        <div class="answer-grid">
+                            <span>Inferior STEMI</span>
+                            <span>Anterior STEMI</span>
+                            <span>Pericarditis</span>
+                            <span>Stable angina</span>
+                        </div>
+
+                        <div class="preview-note">
+                            <strong>Explanation</strong>
+                            <p>Localise the affected territory before selecting management.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="landing-section">
+            <div>
+                <p class="eyebrow">Question bank</p>
+                <h2>Create questions that stay organised</h2>
+            </div>
+
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <h3>Structured topics</h3>
+                    <p>Group questions by subject, topic, and difficulty so the bank stays easy to scan.</p>
+                </article>
+
+                <article class="feature-card">
+                    <h3>Clear answer sets</h3>
+                    <p>Store four answer options, the correct choice, and the teaching explanation together.</p>
+                </article>
+
+                <article class="feature-card">
+                    <h3>Admin workflow</h3>
+                    <p>Add new questions through the protected admin area and review them from the dashboard.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="workflow" class="workflow-section">
+            <div class="workflow-copy">
+                <p class="eyebrow">Workflow</p>
+                <h2>From draft to reusable revision content</h2>
+                <p>
+                    REBELQ keeps the authoring flow simple: write the clinical stem, add answer
+                    options, choose the correct response, and save an explanation learners can revisit.
+                </p>
+            </div>
+
+            <ol class="workflow-list">
+                <li>Choose the subject and topic.</li>
+                <li>Add a realistic question stem.</li>
+                <li>Save answer options and rationale.</li>
+            </ol>
+        </section>
+    </main>
+</body>
+</html>
